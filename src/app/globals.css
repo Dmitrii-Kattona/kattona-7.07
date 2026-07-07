@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base reset ─────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ink font-sans;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  ::selection {
+    background: rgba(0, 122, 255, 0.18);
+    color: #1C1C1E;
+  }
+
+  :focus-visible {
+    outline: 2px solid #007AFF;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Remove spinner from number inputs */
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+}
+
+/* ── Component layer ─────────────────────────────────── */
+@layer components {
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold
+           transition-all duration-150 select-none cursor-pointer;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white rounded-2xl px-6 py-3.5 text-body-md
+           hover:bg-brand-dark active:scale-[0.98] disabled:opacity-40
+           disabled:cursor-not-allowed disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply btn bg-surface-secondary text-ink rounded-2xl px-6 py-3.5 text-body-md
+           hover:bg-surface-tertiary active:scale-[0.98]
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply btn text-brand rounded-xl px-4 py-2.5 text-body-sm
+           hover:bg-brand-light active:scale-[0.97];
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white rounded-2xl px-6 py-3.5 text-body-md
+           hover:opacity-90 active:scale-[0.98];
+  }
+  .btn-lg {
+    @apply px-8 py-4 text-body-lg rounded-2xl;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-caption rounded-xl;
+  }
+  .btn-icon {
+    @apply btn w-10 h-10 rounded-xl bg-surface-secondary hover:bg-surface-tertiary p-0;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full bg-surface-secondary border-0 rounded-xl px-4 py-3.5
+           text-body-md text-ink placeholder:text-ink-tertiary
+           focus:outline-none focus:ring-2 focus:ring-brand/30 focus:bg-white
+           transition-all duration-150;
+  }
+  .input-lg {
+    @apply input py-4 text-body-lg rounded-2xl;
+  }
+  .label {
+    @apply block text-overline text-ink-tertiary mb-1.5 tracking-wider;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-3xl shadow-card overflow-hidden;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  /* Badges */
+  .badge-green  { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-caption font-medium bg-success-light text-success; }
+  .badge-yellow { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-caption font-medium bg-warning-light text-warning; }
+  .badge-blue   { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-caption font-medium bg-brand-light text-brand; }
+  .badge-gray   { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-caption font-medium bg-surface-secondary text-ink-tertiary; }
+
+  /* Divider */
+  .divider { @apply h-px bg-surface-tertiary w-full; }
+
+  /* Section container */
+  .container-page {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .section { @apply py-16 md:py-24; }
+
+  /* Mobile safe bottom */
+  .pb-safe { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+}
+
+/* ── Utilities ───────────────────────────────────────── */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+
+  /* Scrollbar hide */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
